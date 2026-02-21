@@ -16,13 +16,11 @@
 </template>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap');
-
 :global(body) {
   margin: 0;
   background: radial-gradient(circle at top, #1f3c2c, #0b1914 60%);
   color: #f5f2e9;
-  font-family: 'Source Sans 3', 'Gill Sans', sans-serif;
+  font-family: var(--font-body);
 }
 
 .menu {
@@ -54,7 +52,7 @@
 .title {
   margin: 0;
   font-size: clamp(1.8rem, 3vw, 2.4rem);
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-display);
 }
 
 .subtitle {

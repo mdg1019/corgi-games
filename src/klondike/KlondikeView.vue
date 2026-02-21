@@ -389,6 +389,7 @@ onUnmounted(() => {
   box-sizing: border-box;
   background: var(--table-bg);
   color: var(--text-cream);
+  font-family: var(--font-body);
   display: flex;
   flex-direction: column;
   gap: 10px;

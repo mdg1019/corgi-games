@@ -125,13 +125,11 @@ const goToMainMenu = () => {
 </template>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap');
-
 :global(body) {
   margin: 0;
   background: var(--table-bg);
   color: var(--text-cream);
-  font-family: 'Source Sans 3', 'Gill Sans', sans-serif;
+  font-family: var(--font-body);
 }
 
 :global(*) {
