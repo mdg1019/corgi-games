@@ -49,7 +49,6 @@ defineProps<{
   gap: 12px;
   height: 400px;
   overflow: hidden;
-  transform: translateY(-90px);
 }
 
 .peg-header {

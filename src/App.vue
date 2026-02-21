@@ -34,7 +34,6 @@ const {
   cardLabel,
   onPlayerCardClick,
   confirmDiscard,
-  suggestPlayerDiscards,
   playerGoAction,
   nextRound,
   cardValue,
@@ -85,19 +84,19 @@ const {
       />
     </section>
 
-    <section class="below-row">
+    <section class="below-grid">
       <ActionsBar
         :phase="phase"
         :selected-discards-count="selectedDiscards.length"
         :current-turn="currentTurn"
         :playable-player-cards-count="playablePlayerCards.length"
         @confirm-discard="confirmDiscard"
-        @suggest-discards="suggestPlayerDiscards"
         @player-go="playerGoAction"
         @next-round="nextRound"
       />
 
       <PeggingArea
+        v-if="phase !== 'discard'"
         :peg-stack="pegStack"
         :pegging-log="peggingLog"
         :pegging-count-label="peggingCountLabel"
@@ -106,6 +105,7 @@ const {
       />
 
       <RoundSummary
+        class="summary-slot"
         :phase="phase"
         :round-scores="roundScores"
         :is-player-dealer="isPlayerDealer"
@@ -122,6 +122,11 @@ const {
   background: radial-gradient(circle at top, #2f6f4f, #0f2b20 60%);
   color: #f5f2e9;
   font-family: 'Source Sans 3', 'Gill Sans', sans-serif;
+}
+
+:global(*) {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .table {
@@ -145,14 +150,11 @@ const {
   gap: 24px;
 }
 
-.below-row {
-  display: flex;
+.below-grid {
+  display: grid;
+  grid-template-columns: minmax(140px, 15%) minmax(420px, 55%) minmax(320px, 30%);
   gap: 24px;
   align-items: stretch;
-}
-
-.below-row > * {
-  flex: 1;
 }
 
 @media (max-width: 900px) {
@@ -160,8 +162,8 @@ const {
     grid-template-columns: 1fr;
   }
 
-  .below-row {
-    flex-direction: column;
+  .below-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

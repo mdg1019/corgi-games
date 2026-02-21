@@ -23,8 +23,7 @@ const difficultyModel = computed({
 <template>
   <header class="header">
     <div>
-      <p class="eyebrow">Cribbage Lounge</p>
-      <h1>Race to 121</h1>
+      <p class="eyebrow">Corgi Cribbage</p>
       <p class="message">{{ message }}</p>
       <div class="difficulty">
         <span class="difficulty-label">Difficulty</span>
@@ -67,13 +66,6 @@ const difficultyModel = computed({
   font-size: 0.7rem;
   color: #f7d37a;
   margin: 0 0 8px;
-}
-
-h1 {
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-weight: 700;
-  margin: 0 0 8px;
-  font-size: clamp(2rem, 4vw, 3rem);
 }
 
 .message {
@@ -126,7 +118,7 @@ h1 {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 16px;
-  padding: 16px;
+  padding: 8px;
   backdrop-filter: blur(6px);
 }
 
@@ -139,13 +131,13 @@ h1 {
 }
 
 .scorecard .score {
-  margin: 8px 0;
+  margin: 0;
   font-size: 2rem;
   font-weight: 600;
 }
 
 .scorecard .detail {
-  margin: 4px 0;
+  margin: 0;
   color: #f2e7cf;
   font-size: 0.9rem;
 }

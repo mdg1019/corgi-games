@@ -1,8 +1,9 @@
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import type { Card, Difficulty, Player, RoundScores, ScoreBoard, Suit } from '@/types/cribbage'
 import { cardValue, scoreHand, scorePegPlay } from '@/utils/cribbageScoring'
 
 const targetScore = 121
+const STORAGE_KEY = 'cribbage-game-v1'
 
 const cardImages = import.meta.glob('/src/assets/playing_cards/*', {
   eager: true,
@@ -42,6 +43,7 @@ export function useCribbageGame() {
   const playerGo = ref(false)
   const computerGo = ref(false)
   const lastGameLoser = ref<Player | null>(null)
+  const isRestoring = ref(true)
 
   const isPlayerDealer = computed(() => dealer.value === 'player')
   const computerHandVisible = computed(() => phase.value === 'score' || phase.value === 'gameover')
@@ -266,35 +268,6 @@ export function useCribbageGame() {
       total += scoreHand(cribHand, starterCard, true)
     }
     return samples === 0 ? 0 : total / samples
-  }
-
-  function suggestPlayerDiscards() {
-    if (phase.value !== 'discard') return
-    const hand = [...playerHand.value]
-    const remaining = [...deck.value]
-    const cribSamples = difficulty.value === 'strong' ? 90 : 40
-    let bestDiscards: Card[] = hand.slice(0, 2)
-    let bestScore = -Infinity
-
-    for (let i = 0; i < hand.length; i += 1) {
-      for (let j = i + 1; j < hand.length; j += 1) {
-        const first = hand[i]!
-        const second = hand[j]!
-        const discards = [first, second]
-        const keep = hand.filter((card) => card.id !== first.id && card.id !== second.id)
-        const expectedHand = expectedHandScore(keep, remaining, false)
-        const cribPotential = expectedCribValue(discards, remaining, cribSamples)
-        const totalScore = expectedHand + (dealer.value === 'player' ? cribPotential : -cribPotential)
-
-        if (totalScore > bestScore) {
-          bestScore = totalScore
-          bestDiscards = discards
-        }
-      }
-    }
-
-    selectedDiscards.value = bestDiscards.map((card) => card.id)
-    message.value = `Hint: discard ${bestDiscards.map(cardLabel).join(' and ')}.`
   }
 
   function playableCards(hand: Card[]) {
@@ -538,6 +511,7 @@ export function useCribbageGame() {
   }
 
   function nextRound() {
+    peggingLog.value = []
     if (phase.value === 'gameover') {
       newGame()
       return
@@ -546,7 +520,101 @@ export function useCribbageGame() {
     startRound()
   }
 
-  newGame()
+  function buildState() {
+    return {
+      version: 1,
+      difficulty: difficulty.value,
+      scores: { ...scores },
+      peggingPoints: { ...peggingPoints },
+      handPoints: { ...handPoints },
+      roundScores: { ...roundScores },
+      dealer: dealer.value,
+      phase: phase.value,
+      message: message.value,
+      deck: deck.value,
+      playerHand: playerHand.value,
+      computerHand: computerHand.value,
+      playerDiscards: playerDiscards.value,
+      computerDiscards: computerDiscards.value,
+      crib: crib.value,
+      starter: starter.value,
+      playerPegHand: playerPegHand.value,
+      computerPegHand: computerPegHand.value,
+      selectedDiscards: selectedDiscards.value,
+      pegCount: pegCount.value,
+      pegStack: pegStack.value,
+      peggingLog: peggingLog.value,
+      currentTurn: currentTurn.value,
+      lastPlayedBy: lastPlayedBy.value,
+      lastPlayWas31: lastPlayWas31.value,
+      playerGo: playerGo.value,
+      computerGo: computerGo.value,
+      lastGameLoser: lastGameLoser.value,
+    }
+  }
+
+  function saveState(state: ReturnType<typeof buildState>) {
+    if (isRestoring.value || typeof window === 'undefined') return
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    } catch {
+      // Ignore storage errors (quota, blocked, etc.)
+    }
+  }
+
+  function restoreState(): boolean {
+    if (typeof window === 'undefined') return false
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY)
+      if (!raw) return false
+      const parsed = JSON.parse(raw) as ReturnType<typeof buildState>
+      if (!parsed || parsed.version !== 1) return false
+
+      difficulty.value = parsed.difficulty
+      scores.player = parsed.scores.player
+      scores.computer = parsed.scores.computer
+      peggingPoints.player = parsed.peggingPoints.player
+      peggingPoints.computer = parsed.peggingPoints.computer
+      handPoints.player = parsed.handPoints.player
+      handPoints.computer = parsed.handPoints.computer
+      roundScores.playerHand = parsed.roundScores.playerHand
+      roundScores.computerHand = parsed.roundScores.computerHand
+      roundScores.crib = parsed.roundScores.crib
+      dealer.value = parsed.dealer
+      phase.value = parsed.phase
+      message.value = parsed.message
+      deck.value = parsed.deck
+      playerHand.value = parsed.playerHand
+      computerHand.value = parsed.computerHand
+      playerDiscards.value = parsed.playerDiscards
+      computerDiscards.value = parsed.computerDiscards
+      crib.value = parsed.crib
+      starter.value = parsed.starter
+      playerPegHand.value = parsed.playerPegHand
+      computerPegHand.value = parsed.computerPegHand
+      selectedDiscards.value = parsed.selectedDiscards
+      pegCount.value = parsed.pegCount
+      pegStack.value = parsed.pegStack
+      peggingLog.value = parsed.peggingLog
+      currentTurn.value = parsed.currentTurn
+      lastPlayedBy.value = parsed.lastPlayedBy
+      lastPlayWas31.value = parsed.lastPlayWas31
+      playerGo.value = parsed.playerGo
+      computerGo.value = parsed.computerGo
+      lastGameLoser.value = parsed.lastGameLoser
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  const restored = restoreState()
+  if (!restored) {
+    newGame()
+  }
+  isRestoring.value = false
+
+  watch(buildState, saveState, { deep: true, immediate: true })
 
   return {
     difficulty,
@@ -573,7 +641,6 @@ export function useCribbageGame() {
     cardLabel,
     onPlayerCardClick,
     confirmDiscard,
-    suggestPlayerDiscards,
     playerGoAction,
     nextRound,
     cardValue,

@@ -44,7 +44,20 @@ defineProps<{
 
 .summary-card h2 {
   margin: 0 0 8px;
-  font-family: 'Cinzel', 'Times New Roman', serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: #f7d37a;
+}
+
+.summary-card p {
+  font-size: 0.85rem;
+  color: #f2e7cf;
+  margin: 0 0 6px;
+}
+
+.summary-card p:last-child {
+  margin-bottom: 0;
 }
 
 @media (max-width: 900px) {

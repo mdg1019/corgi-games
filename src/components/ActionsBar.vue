@@ -10,7 +10,6 @@ defineProps<{
 
 defineEmits<{
   (e: 'confirm-discard'): void
-  (e: 'suggest-discards'): void
   (e: 'player-go'): void
   (e: 'next-round'): void
 }>()
@@ -26,14 +25,6 @@ defineEmits<{
       @click="$emit('confirm-discard')"
     >
       Send to Crib
-    </button>
-    <button
-      v-if="phase === 'discard'"
-      type="button"
-      class="secondary"
-      @click="$emit('suggest-discards')"
-    >
-      Hint
     </button>
     <button
       v-if="phase === 'pegging' && currentTurn === 'player'"
