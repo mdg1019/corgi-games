@@ -43,7 +43,7 @@ defineProps<{
   display: flex;
   gap: 24px;
   justify-content: space-between;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .section-title {
@@ -83,8 +83,11 @@ defineProps<{
 }
 
 .crib img {
-  width: clamp(36px, 4vw, 60px);
-  border-radius: 6px;
+  width: clamp(56px, 6vw, 90px);
+  aspect-ratio: 2.5 / 3.5;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  display: block;
 }
 
 .crib-owner {
@@ -96,6 +99,7 @@ defineProps<{
 @media (max-width: 900px) {
   .stack {
     justify-content: flex-start;
+    flex-wrap: wrap;
   }
 }
 </style>

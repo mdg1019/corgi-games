@@ -70,14 +70,6 @@ const {
           :back-image="backImage"
           :is-player-dealer="isPlayerDealer"
         />
-
-        <PeggingArea
-          :peg-stack="pegStack"
-          :pegging-log="peggingLog"
-          :pegging-count-label="peggingCountLabel"
-          :card-image="cardImage"
-          :card-label="cardLabel"
-        />
       </div>
 
       <PlayerHand
@@ -93,18 +85,32 @@ const {
       />
     </section>
 
-    <ActionsBar
-      :phase="phase"
-      :selected-discards-count="selectedDiscards.length"
-      :current-turn="currentTurn"
-      :playable-player-cards-count="playablePlayerCards.length"
-      @confirm-discard="confirmDiscard"
-      @suggest-discards="suggestPlayerDiscards"
-      @player-go="playerGoAction"
-      @next-round="nextRound"
-    />
+    <section class="below-row">
+      <ActionsBar
+        :phase="phase"
+        :selected-discards-count="selectedDiscards.length"
+        :current-turn="currentTurn"
+        :playable-player-cards-count="playablePlayerCards.length"
+        @confirm-discard="confirmDiscard"
+        @suggest-discards="suggestPlayerDiscards"
+        @player-go="playerGoAction"
+        @next-round="nextRound"
+      />
 
-    <RoundSummary :phase="phase" :round-scores="roundScores" :is-player-dealer="isPlayerDealer" />
+      <PeggingArea
+        :peg-stack="pegStack"
+        :pegging-log="peggingLog"
+        :pegging-count-label="peggingCountLabel"
+        :card-image="cardImage"
+        :card-label="cardLabel"
+      />
+
+      <RoundSummary
+        :phase="phase"
+        :round-scores="roundScores"
+        :is-player-dealer="isPlayerDealer"
+      />
+    </section>
   </main>
 </template>
 
@@ -139,9 +145,23 @@ const {
   gap: 24px;
 }
 
+.below-row {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.below-row > * {
+  flex: 1;
+}
+
 @media (max-width: 900px) {
   .tabletop {
     grid-template-columns: 1fr;
+  }
+
+  .below-row {
+    flex-direction: column;
   }
 }
 </style>

@@ -63,14 +63,15 @@ defineEmits<{
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  align-self: flex-start;
 }
 
 button.primary,
 button.secondary {
   border: none;
   border-radius: 999px;
-  padding: 12px 24px;
-  font-size: 0.95rem;
+  padding: 8px 16px;
+  font-size: 0.85rem;
   cursor: pointer;
   font-weight: 600;
 }

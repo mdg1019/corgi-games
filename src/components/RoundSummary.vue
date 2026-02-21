@@ -9,13 +9,14 @@ defineProps<{
 </script>
 
 <template>
-  <section class="summary" v-if="phase === 'score' || phase === 'gameover'">
-    <div class="summary-card">
+  <section class="summary" :class="{ 'is-hidden': phase !== 'score' && phase !== 'gameover' }">
+    <div v-if="phase === 'score' || phase === 'gameover'" class="summary-card">
       <h2>Round Summary</h2>
       <p>Your hand: {{ roundScores.playerHand }} points</p>
       <p>Computer hand: {{ roundScores.computerHand }} points</p>
       <p>Crib: {{ roundScores.crib }} points ({{ isPlayerDealer ? 'You' : 'Computer' }})</p>
     </div>
+    <div v-else class="summary-card summary-placeholder" aria-hidden="true"></div>
   </section>
 </template>
 
@@ -25,12 +26,20 @@ defineProps<{
   justify-content: flex-end;
 }
 
+.summary.is-hidden {
+  justify-content: flex-start;
+}
+
 .summary-card {
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 16px;
   padding: 16px 20px;
   min-width: min(320px, 100%);
+}
+
+.summary-placeholder {
+  visibility: hidden;
 }
 
 .summary-card h2 {
