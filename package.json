@@ -2,13 +2,18 @@
   "name": "cribbage",
   "version": "0.0.0",
   "private": true,
+  "main": "dist-electron/main.js",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
-    "type-check": "vue-tsc --build"
+    "type-check": "vue-tsc --build",
+    "electron:build": "tsc -p electron",
+    "electron:watch": "tsc -p electron -w",
+    "electron:start": "wait-on http://localhost:5173 && electron .",
+    "dev:electron": "concurrently \"npm run dev\" \"npm run electron:watch\" \"npm run electron:start\""
   },
   "dependencies": {
     "vue": "^3.5.27"
@@ -18,11 +23,14 @@
     "@types/node": "^24.10.9",
     "@vitejs/plugin-vue": "^6.0.3",
     "@vue/tsconfig": "^0.8.1",
+    "concurrently": "^9.2.1",
+    "electron": "^40.6.0",
     "npm-run-all2": "^8.0.4",
     "typescript": "~5.9.3",
     "vite": "^7.3.1",
     "vite-plugin-vue-devtools": "^8.0.5",
-    "vue-tsc": "^3.2.4"
+    "vue-tsc": "^3.2.4",
+    "wait-on": "^9.0.4"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
