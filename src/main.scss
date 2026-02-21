@@ -1,0 +1,46 @@
+:root {
+  --table-green-1: #2c7a4b;
+  --table-green-2: #115a36;
+  --table-green-3: #0a3d23;
+  --table-bg: radial-gradient(
+    circle at top,
+    var(--table-green-1),
+    var(--table-green-2) 60%,
+    var(--table-green-3)
+  );
+  --text-cream: #f4f1ea;
+  --text-cream-muted: rgba(244, 241, 234, 0.85);
+  --text-cream-strong: rgba(244, 241, 234, 0.9);
+  --accent-gold: #f2d89b;
+  --accent-gold-bright: #f6e3b2;
+  --accent-gold-strong: #ffe28a;
+  --accent-ink: #2f2411;
+  --accent-rose: #f5c3c3;
+
+  --overlay-deep: rgba(6, 32, 18, 0.72);
+  --panel-bg: rgba(6, 32, 18, 0.55);
+  --panel-bg-strong: rgba(15, 61, 36, 0.7);
+
+  --glass-fill: rgba(255, 255, 255, 0.08);
+  --glass-border-soft: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-border-strong: rgba(255, 255, 255, 0.2);
+  --glass-border-bright: rgba(255, 255, 255, 0.25);
+  --glass-border-heavy: rgba(255, 255, 255, 0.35);
+
+  --shadow-soft: rgba(0, 0, 0, 0.25);
+  --shadow-medium: rgba(0, 0, 0, 0.3);
+  --shadow-strong: rgba(0, 0, 0, 0.45);
+
+  --panel-tint: rgba(0, 0, 0, 0.12);
+  --panel-tint-strong: rgba(0, 0, 0, 0.2);
+  --panel-tint-heavy: rgba(0, 0, 0, 0.25);
+
+  --accent-gold-10: rgba(242, 216, 155, 0.1);
+  --accent-gold-20: rgba(242, 216, 155, 0.2);
+  --accent-gold-40: rgba(242, 216, 155, 0.4);
+  --accent-gold-50: rgba(242, 216, 155, 0.5);
+  --accent-gold-70: rgba(242, 216, 155, 0.7);
+
+  --accent-glow: rgba(246, 214, 132, 0.6);
+}

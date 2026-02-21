@@ -129,8 +129,8 @@ const goToMainMenu = () => {
 
 :global(body) {
   margin: 0;
-  background: radial-gradient(circle at top, #2f6f4f, #0f2b20 60%);
-  color: #f5f2e9;
+  background: var(--table-bg);
+  color: var(--text-cream);
   font-family: 'Source Sans 3', 'Gill Sans', sans-serif;
 }
 

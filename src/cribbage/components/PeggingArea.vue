@@ -35,13 +35,13 @@ defineProps<{
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-size: 0.75rem;
-  color: #f7d37a;
+  color: var(--accent-gold);
   margin: 0 0 8px;
 }
 
 .peg-area {
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--panel-tint-heavy);
+  border: 1px solid var(--glass-border-soft);
   border-radius: 16px;
   padding: 16px;
   display: flex;
@@ -75,7 +75,7 @@ defineProps<{
 
 .peg-log {
   font-size: 0.85rem;
-  color: #f2e7cf;
+  color: var(--text-cream);
   display: grid;
   gap: 6px;
   overflow-y: auto;

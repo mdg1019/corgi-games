@@ -68,8 +68,8 @@ button.secondary {
 }
 
 button.primary {
-  background: linear-gradient(120deg, #f7d37a, #f09c3c);
-  color: #0f2b20;
+  background: linear-gradient(120deg, var(--accent-gold), var(--accent-gold-strong));
+  color: var(--accent-ink);
 }
 
 button.primary:disabled {
@@ -78,8 +78,8 @@ button.primary:disabled {
 }
 
 button.secondary {
-  background: rgba(255, 255, 255, 0.15);
-  color: #f5f2e9;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: var(--glass-border);
+  color: var(--text-cream);
+  border: 1px solid var(--glass-border-bright);
 }
 </style>

@@ -74,14 +74,14 @@ const confirmNewGame = () => {
   text-transform: uppercase;
   letter-spacing: 0.3em;
   font-size: 0.7rem;
-  color: #f7d37a;
+  color: var(--accent-gold);
   margin: 0 0 8px;
 }
 
 .message {
   margin: 0;
   max-width: 480px;
-  color: #f2e7cf;
+  color: var(--text-cream);
 }
 
 .difficulty {
@@ -91,21 +91,21 @@ const confirmNewGame = () => {
   gap: 10px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--panel-tint-heavy);
+  border: 1px solid var(--glass-border-strong);
 }
 
 .difficulty-label {
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-size: 0.7rem;
-  color: #f7d37a;
+  color: var(--accent-gold);
 }
 
 .difficulty select {
-  background: #2f6f4f;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: var(--table-green-1);
+  color: var(--text-cream);
+  border: 1px solid var(--glass-border-heavy);
   border-radius: 999px;
   padding: 6px 12px;
   font-weight: 600;
@@ -113,14 +113,14 @@ const confirmNewGame = () => {
 }
 
 .difficulty select:focus {
-  outline: 2px solid #f7d37a;
+  outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
 }
 
 .new-game {
-  background: #2f6f4f;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: var(--table-green-1);
+  color: var(--text-cream);
+  border: 1px solid var(--glass-border-heavy);
   border-radius: 999px;
   padding: 6px 14px;
   font-weight: 700;
@@ -130,7 +130,7 @@ const confirmNewGame = () => {
 }
 
 .new-game:focus {
-  outline: 2px solid #f7d37a;
+  outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
 }
 
@@ -146,8 +146,8 @@ const confirmNewGame = () => {
 }
 
 .scorecard {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(160deg, var(--glass-fill), var(--glass-border-soft));
+  border: 1px solid var(--glass-border);
   border-radius: 16px;
   padding: 8px;
   backdrop-filter: blur(6px);
@@ -158,7 +158,7 @@ const confirmNewGame = () => {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: #f7d37a;
+  color: var(--accent-gold);
 }
 
 .scorecard .score {
@@ -169,7 +169,7 @@ const confirmNewGame = () => {
 
 .scorecard .detail {
   margin: 0;
-  color: #f2e7cf;
+  color: var(--text-cream);
   font-size: 0.9rem;
 }
 </style>

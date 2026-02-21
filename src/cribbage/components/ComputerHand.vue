@@ -38,7 +38,7 @@ defineProps<{
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-size: 0.75rem;
-  color: #f7d37a;
+  color: var(--accent-gold);
   margin: 0 0 8px;
 }
 
@@ -59,7 +59,7 @@ defineProps<{
   width: clamp(56px, 6vw, 90px);
   aspect-ratio: 2.5 / 3.5;
   border-radius: 8px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 18px var(--shadow-medium);
   display: block;
 }
 </style>
