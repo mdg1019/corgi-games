@@ -3,6 +3,8 @@ import type { Card } from '@/types/cribbage'
 
 defineProps<{
   starter: Card | null
+  crib: Card[]
+  phase: 'discard' | 'pegging' | 'score' | 'gameover'
   cardImage: (card: Card) => string
   cardLabel: (card: Card) => string
   backImage: string
@@ -22,7 +24,14 @@ defineProps<{
     <div>
       <p class="section-title">Crib</p>
       <div class="crib">
-        <img v-for="n in 4" :key="n" :src="backImage" alt="" />
+        <img
+          v-if="phase === 'score' || phase === 'gameover'"
+          v-for="card in crib"
+          :key="card.id"
+          :src="cardImage(card)"
+          :alt="cardLabel(card)"
+        />
+        <img v-else v-for="n in 4" :key="n" :src="backImage" alt="" />
       </div>
       <p class="crib-owner">Dealer: {{ isPlayerDealer ? 'You' : 'Computer' }}</p>
     </div>

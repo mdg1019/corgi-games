@@ -41,6 +41,7 @@ export function useCribbageGame() {
   const lastPlayWas31 = ref(false)
   const playerGo = ref(false)
   const computerGo = ref(false)
+  const lastGameLoser = ref<Player | null>(null)
 
   const isPlayerDealer = computed(() => dealer.value === 'player')
   const computerHandVisible = computed(() => phase.value === 'score' || phase.value === 'gameover')
@@ -145,7 +146,7 @@ export function useCribbageGame() {
     peggingPoints.computer = 0
     handPoints.player = 0
     handPoints.computer = 0
-    dealer.value = 'player'
+    dealer.value = lastGameLoser.value ?? (Math.random() < 0.5 ? 'player' : 'computer')
     startRound()
   }
 
@@ -448,7 +449,9 @@ export function useCribbageGame() {
 
     if (scores.player >= targetScore || scores.computer >= targetScore) {
       phase.value = 'gameover'
-      message.value = scores.player >= targetScore ? 'You win the game!' : 'Computer wins the game!'
+      const playerWon = scores.player >= targetScore
+      lastGameLoser.value = playerWon ? 'computer' : 'player'
+      message.value = playerWon ? 'You win the game!' : 'Computer wins the game!'
     } else {
       message.value = 'Round scored. Ready for the next deal.'
     }
@@ -553,6 +556,7 @@ export function useCribbageGame() {
     roundScores,
     phase,
     message,
+    crib,
     starter,
     pegStack,
     peggingLog,

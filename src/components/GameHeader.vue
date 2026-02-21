@@ -101,9 +101,9 @@ h1 {
 }
 
 .difficulty select {
-  background: rgba(255, 255, 255, 0.12);
-  color: #f5f2e9;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: #2f6f4f;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 999px;
   padding: 6px 12px;
   font-weight: 600;

@@ -17,6 +17,7 @@ const {
   roundScores,
   phase,
   message,
+  crib,
   starter,
   pegStack,
   peggingLog,
@@ -62,6 +63,8 @@ const {
       <div class="center">
         <StarterCrib
           :starter="starter"
+          :crib="crib"
+          :phase="phase"
           :card-image="cardImage"
           :card-label="cardLabel"
           :back-image="backImage"

@@ -47,6 +47,8 @@ defineProps<{
   display: flex;
   flex-direction: column;
   gap: 12px;
+  height: 400px;
+  overflow: hidden;
 }
 
 .peg-header {
@@ -76,5 +78,7 @@ defineProps<{
   color: #f2e7cf;
   display: grid;
   gap: 6px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 </style>
