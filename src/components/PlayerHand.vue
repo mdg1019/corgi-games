@@ -1,0 +1,106 @@
+<script setup lang="ts">
+import type { Card, Player } from '@/types/cribbage'
+
+defineProps<{
+  cards: Card[]
+  selectedIds: string[]
+  phase: 'discard' | 'pegging' | 'score' | 'gameover'
+  currentTurn: Player
+  pegCount: number
+  cardValue: (card: Card) => number
+  cardImage: (card: Card) => string
+  cardLabel: (card: Card) => string
+  onCardClick: (card: Card) => void
+}>()
+</script>
+
+<template>
+  <div class="side">
+    <p class="section-title">You</p>
+    <div class="hand">
+      <button
+        v-for="card in cards"
+        :key="card.id"
+        class="card"
+        type="button"
+        :class="{
+          selectable: phase === 'discard',
+          selected: selectedIds.includes(card.id),
+          playable:
+            phase === 'pegging' &&
+            currentTurn === 'player' &&
+            pegCount + cardValue(card) <= 31,
+        }"
+        @click="onCardClick(card)"
+        :aria-pressed="selectedIds.includes(card.id)"
+        :disabled="
+          phase === 'pegging' &&
+          (currentTurn !== 'player' || pegCount + cardValue(card) > 31)
+        "
+      >
+        <img :src="cardImage(card)" :alt="cardLabel(card)" />
+      </button>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-title {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: #f7d37a;
+  margin: 0 0 8px;
+}
+
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.card {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: default;
+}
+
+.card img {
+  width: clamp(56px, 6vw, 90px);
+  aspect-ratio: 2.5 / 3.5;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  display: block;
+}
+
+.card.selectable {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.card.selectable:hover {
+  transform: translateY(-6px);
+}
+
+.card.selected {
+  transform: translateY(-10px);
+  outline: 2px solid #f7d37a;
+  outline-offset: 2px;
+}
+
+.card.playable {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.card.playable:hover {
+  transform: translateY(-6px);
+}
+</style>
