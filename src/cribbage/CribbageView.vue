@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router'
 import backImage from '@/assets/playing_cards/back.png'
 import ActionsBar from '@/cribbage/components/ActionsBar.vue'
 import ComputerHand from '@/cribbage/components/ComputerHand.vue'
@@ -39,6 +40,12 @@ const {
   newGame,
   cardValue,
 } = useCribbageGame()
+
+const router = useRouter()
+
+const goToMainMenu = () => {
+  router.push({ name: 'menu' })
+}
 </script>
 
 <template>
@@ -50,6 +57,7 @@ const {
       :pegging-points="peggingPoints"
       :hand-points="handPoints"
       @new-game="newGame"
+      @main-menu="goToMainMenu"
     />
 
     <section class="tabletop">
@@ -138,6 +146,7 @@ const {
   flex-direction: column;
   gap: 24px;
 }
+
 
 .tabletop {
   display: grid;

@@ -13,6 +13,7 @@ const props = defineProps<{
 const emit = defineEmits<{ 
   (e: 'update:difficulty', value: Difficulty): void
   (e: 'new-game'): void
+  (e: 'main-menu'): void
 }>()
 
 const difficultyModel = computed({
@@ -40,6 +41,7 @@ const confirmNewGame = () => {
           <option value="strong">Strong</option>
         </select>
         <button class="new-game" type="button" @click="confirmNewGame">New Game</button>
+        <button class="new-game" type="button" @click="emit('main-menu')">Main Menu</button>
       </div>
     </div>
     <div class="scoreboard">
