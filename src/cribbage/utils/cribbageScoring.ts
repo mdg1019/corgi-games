@@ -1,4 +1,4 @@
-import type { Card } from '@/types/cribbage'
+import type { Card } from '@/cribbage/types/cribbage'
 
 export function cardValue(card: Card) {
   return card.rank > 10 ? 10 : card.rank

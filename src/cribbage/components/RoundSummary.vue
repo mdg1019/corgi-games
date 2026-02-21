@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RoundScores } from '@/types/cribbage'
+import type { RoundScores } from '@/cribbage/types/cribbage'
 
 defineProps<{
   phase: 'discard' | 'pegging' | 'score' | 'gameover'

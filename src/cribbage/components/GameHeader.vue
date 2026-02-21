@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Difficulty, ScoreBoard } from '@/types/cribbage'
+import type { Difficulty, ScoreBoard } from '@/cribbage/types/cribbage'
 
 const props = defineProps<{ 
   message: string

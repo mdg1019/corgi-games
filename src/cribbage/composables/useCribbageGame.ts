@@ -1,6 +1,6 @@
 import { computed, reactive, ref, watch } from 'vue'
-import type { Card, Difficulty, Player, RoundScores, ScoreBoard, Suit } from '@/types/cribbage'
-import { cardValue, scoreHand, scorePegPlay } from '@/utils/cribbageScoring'
+import type { Card, Difficulty, Player, RoundScores, ScoreBoard, Suit } from '@/cribbage/types/cribbage'
+import { cardValue, scoreHand, scorePegPlay } from '@/cribbage/utils/cribbageScoring'
 
 const targetScore = 121
 const STORAGE_KEY = 'cribbage-game-v1'

@@ -16,7 +16,8 @@
     "dev:electron": "concurrently \"npm run dev\" \"npm run electron:watch\" \"npm run electron:start\""
   },
   "dependencies": {
-    "vue": "^3.5.27"
+    "vue": "^3.5.27",
+    "vue-router": "^4.6.0"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.4",

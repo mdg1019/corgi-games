@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Player } from '@/types/cribbage'
+import type { Player } from '@/cribbage/types/cribbage'
 
 defineProps<{
   phase: 'discard' | 'pegging' | 'score' | 'gameover'

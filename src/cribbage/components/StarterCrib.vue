@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Card } from '@/types/cribbage'
+import type { Card } from '@/cribbage/types/cribbage'
 
 defineProps<{
   starter: Card | null
