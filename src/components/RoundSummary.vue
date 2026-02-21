@@ -35,7 +35,7 @@ defineProps<{
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 16px;
   padding: 16px 20px;
-  min-width: min(320px, 100%);
+  width: 100%;
 }
 
 .summary-placeholder {

@@ -36,6 +36,7 @@ const {
   confirmDiscard,
   playerGoAction,
   nextRound,
+  newGame,
   cardValue,
 } = useCribbageGame()
 </script>
@@ -48,6 +49,7 @@ const {
       :scores="scores"
       :pegging-points="peggingPoints"
       :hand-points="handPoints"
+      @new-game="newGame"
     />
 
     <section class="tabletop">

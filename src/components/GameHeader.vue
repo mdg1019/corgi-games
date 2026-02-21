@@ -12,12 +12,19 @@ const props = defineProps<{
 
 const emit = defineEmits<{ 
   (e: 'update:difficulty', value: Difficulty): void
+  (e: 'new-game'): void
 }>()
 
 const difficultyModel = computed({
   get: () => props.difficulty,
   set: (value: Difficulty) => emit('update:difficulty', value),
 })
+
+const confirmNewGame = () => {
+  if (window.confirm('Start a new game? Current progress will be lost.')) {
+    emit('new-game')
+  }
+}
 </script>
 
 <template>
@@ -32,6 +39,7 @@ const difficultyModel = computed({
           <option value="standard">Standard</option>
           <option value="strong">Strong</option>
         </select>
+        <button class="new-game" type="button" @click="confirmNewGame">New Game</button>
       </div>
     </div>
     <div class="scoreboard">
@@ -105,6 +113,27 @@ const difficultyModel = computed({
 .difficulty select:focus {
   outline: 2px solid #f7d37a;
   outline-offset: 2px;
+}
+
+.new-game {
+  background: #2f6f4f;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.new-game:focus {
+  outline: 2px solid #f7d37a;
+  outline-offset: 2px;
+}
+
+.new-game:hover {
+  filter: brightness(1.05);
 }
 
 .scoreboard {

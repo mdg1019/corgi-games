@@ -25,7 +25,7 @@ defineProps<{
       />
     </div>
     <div class="peg-log">
-      <p v-for="entry in peggingLog" :key="entry">{{ entry }}</p>
+      <p v-for="(entry, index) in peggingLog" :key="`${entry}-${index}`">{{ entry }}</p>
     </div>
   </div>
 </template>

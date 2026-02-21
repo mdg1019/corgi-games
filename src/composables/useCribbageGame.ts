@@ -643,6 +643,7 @@ export function useCribbageGame() {
     confirmDiscard,
     playerGoAction,
     nextRound,
+    newGame,
     cardValue,
   }
 }
