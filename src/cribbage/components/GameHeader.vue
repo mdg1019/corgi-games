@@ -7,9 +7,6 @@ import type { Difficulty, ScoreBoard } from '@/cribbage/types/cribbage'
 const props = defineProps<{ 
   message: string
   difficulty: Difficulty
-  scores: ScoreBoard
-  peggingPoints: ScoreBoard
-  handPoints: ScoreBoard
 }>()
 
 const emit = defineEmits<{ 
@@ -50,20 +47,6 @@ const confirmNewGame = () => {
         />
         <CorgiButton type="button" @click="confirmNewGame">New Game</CorgiButton>
         <CorgiButton type="button" @click="emit('main-menu')">Main Menu</CorgiButton>
-      </div>
-    </div>
-    <div class="scoreboard">
-      <div class="scorecard">
-        <p class="label">You</p>
-        <p class="score">{{ scores.player }}</p>
-        <p class="detail">Pegging {{ peggingPoints.player }}</p>
-        <p class="detail">Hands {{ handPoints.player }}</p>
-      </div>
-      <div class="scorecard">
-        <p class="label">Computer</p>
-        <p class="score">{{ scores.computer }}</p>
-        <p class="detail">Pegging {{ peggingPoints.computer }}</p>
-        <p class="detail">Hands {{ handPoints.computer }}</p>
       </div>
     </div>
   </header>
@@ -110,38 +93,4 @@ const confirmNewGame = () => {
   color: var(--accent-gold);
 }
 
-.scoreboard {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 16px;
-  min-width: min(420px, 100%);
-}
-
-.scorecard {
-  background: linear-gradient(160deg, var(--glass-fill), var(--glass-border-soft));
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 8px;
-  backdrop-filter: blur(6px);
-}
-
-.scorecard .label {
-  margin: 0;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--accent-gold);
-}
-
-.scorecard .score {
-  margin: 0;
-  font-size: 2rem;
-  font-weight: 600;
-}
-
-.scorecard .detail {
-  margin: 0;
-  color: var(--text-cream);
-  font-size: 0.9rem;
-}
 </style>

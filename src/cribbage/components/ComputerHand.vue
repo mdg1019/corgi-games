@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import type { Card } from '@/cribbage/types/cribbage'
+import type { Card, ScoreBoard } from '@/cribbage/types/cribbage'
 
 defineProps<{
   cards: Card[]
   reveal: boolean
+  scores: ScoreBoard
+  peggingPoints: ScoreBoard
+  handPoints: ScoreBoard
   cardImage: (card: Card) => string
   cardLabel: (card: Card) => string
   backImage: string
@@ -12,7 +15,12 @@ defineProps<{
 
 <template>
   <div class="side">
-    <p class="section-title">Computer</p>
+    <p class="section-title">
+      Computer
+      <span class="score-detail">Score {{ scores.computer }}</span>
+      <span class="score-detail">Pegging {{ peggingPoints.computer }}</span>
+      <span class="score-detail">Hands {{ handPoints.computer }}</span>
+    </p>
     <div class="hand">
       <button
         v-for="card in cards"
@@ -40,6 +48,17 @@ defineProps<{
   font-size: 0.75rem;
   color: var(--accent-gold);
   margin: 0 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: baseline;
+}
+
+.score-detail {
+  text-transform: none;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  color: var(--text-cream);
 }
 
 .hand {

@@ -50,15 +50,24 @@ const goToMainMenu = () => {
 
 <template>
   <main class="table">
-    <GameHeader
-      v-model:difficulty="difficulty"
-      :message="message"
-      :scores="scores"
-      :pegging-points="peggingPoints"
-      :hand-points="handPoints"
-      @new-game="newGame"
-      @main-menu="goToMainMenu"
-    />
+    <section class="top-bar" :class="{ 'player-dealer': isPlayerDealer }">
+      <StarterCrib
+        class="top-crib"
+        :starter="starter"
+        :crib="crib"
+        :phase="phase"
+        :card-image="cardImage"
+        :card-label="cardLabel"
+        :back-image="backImage"
+        :is-player-dealer="isPlayerDealer"
+      />
+      <GameHeader
+        v-model:difficulty="difficulty"
+        :message="message"
+        @new-game="newGame"
+        @main-menu="goToMainMenu"
+      />
+    </section>
 
     <section class="tabletop">
       <ComputerHand
@@ -67,19 +76,10 @@ const goToMainMenu = () => {
         :card-image="cardImage"
         :card-label="cardLabel"
         :back-image="backImage"
+        :scores="scores"
+        :pegging-points="peggingPoints"
+        :hand-points="handPoints"
       />
-
-      <div class="center">
-        <StarterCrib
-          :starter="starter"
-          :crib="crib"
-          :phase="phase"
-          :card-image="cardImage"
-          :card-label="cardLabel"
-          :back-image="backImage"
-          :is-player-dealer="isPlayerDealer"
-        />
-      </div>
 
       <PlayerHand
         :cards="visiblePlayerCards"
@@ -91,6 +91,9 @@ const goToMainMenu = () => {
         :card-image="cardImage"
         :card-label="cardLabel"
         :on-card-click="onPlayerCardClick"
+        :scores="scores"
+        :pegging-points="peggingPoints"
+        :hand-points="handPoints"
       />
     </section>
 
@@ -146,18 +149,28 @@ const goToMainMenu = () => {
   gap: 24px;
 }
 
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.top-bar.player-dealer {
+  flex-direction: row-reverse;
+}
+
+.top-crib {
+  flex: 0 0 auto;
+}
+
 
 .tabletop {
   display: grid;
-  grid-template-columns: minmax(200px, 1fr) minmax(300px, 1.2fr) minmax(200px, 1fr);
+  grid-template-columns: minmax(200px, 1fr) minmax(200px, 1fr);
   gap: 24px;
   align-items: start;
-}
-
-.center {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
 }
 
 .below-grid {
