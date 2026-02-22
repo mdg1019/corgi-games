@@ -25,6 +25,7 @@
 
 .menu {
   min-height: 100vh;
+  box-sizing: border-box;
   display: grid;
   place-items: center;
   padding: 32px 16px;

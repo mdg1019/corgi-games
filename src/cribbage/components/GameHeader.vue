@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import CorgiButton from '@/components/CorgiButton.vue'
+import CorgiSelect from '@/components/CorgiSelect.vue'
 import type { Difficulty, ScoreBoard } from '@/cribbage/types/cribbage'
 
 const props = defineProps<{ 
@@ -21,6 +23,12 @@ const difficultyModel = computed({
   set: (value: Difficulty) => emit('update:difficulty', value),
 })
 
+const difficultyOptions = [
+  { label: 'Casual', value: 'casual' },
+  { label: 'Standard', value: 'standard' },
+  { label: 'Strong', value: 'strong' },
+]
+
 const confirmNewGame = () => {
   if (window.confirm('Start a new game? Current progress will be lost.')) {
     emit('new-game')
@@ -35,13 +43,13 @@ const confirmNewGame = () => {
       <p class="message">{{ message }}</p>
       <div class="difficulty">
         <span class="difficulty-label">Difficulty</span>
-        <select v-model="difficultyModel" aria-label="Difficulty">
-          <option value="casual">Casual</option>
-          <option value="standard">Standard</option>
-          <option value="strong">Strong</option>
-        </select>
-        <button class="new-game" type="button" @click="confirmNewGame">New Game</button>
-        <button class="new-game" type="button" @click="emit('main-menu')">Main Menu</button>
+        <CorgiSelect
+          v-model="difficultyModel"
+          aria-label="Difficulty"
+          :options="difficultyOptions"
+        />
+        <CorgiButton type="button" @click="confirmNewGame">New Game</CorgiButton>
+        <CorgiButton type="button" @click="emit('main-menu')">Main Menu</CorgiButton>
       </div>
     </div>
     <div class="scoreboard">
@@ -100,42 +108,6 @@ const confirmNewGame = () => {
   letter-spacing: 0.2em;
   font-size: 0.7rem;
   color: var(--accent-gold);
-}
-
-.difficulty select {
-  background: var(--table-green-1);
-  color: var(--text-cream);
-  border: 1px solid var(--glass-border-heavy);
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.difficulty select:focus {
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 2px;
-}
-
-.new-game {
-  background: var(--table-green-1);
-  color: var(--text-cream);
-  border: 1px solid var(--glass-border-heavy);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.new-game:focus {
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 2px;
-}
-
-.new-game:hover {
-  filter: brightness(1.05);
 }
 
 .scoreboard {

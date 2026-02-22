@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+import CorgiButton from "@/components/CorgiButton.vue";
 import type { Card } from "./game/types";
 import { backUrl, suitIcons, suitOrder } from "./game/constants";
 import { cardImage } from "./game/utils";
@@ -232,34 +233,12 @@ onUnmounted(() => {
         <div class="win-message">You Win!!!</div>
       </div>
     </transition>
-    <div class="menu-bar">
-      <button
-        type="button"
-        class="menu-button"
-        :class="{ open: isMenuOpen }"
-        aria-label="Open menu"
-        :aria-expanded="isMenuOpen"
-        @click="toggleMenu"
-      >
-        <img :src="menuUrl" alt="" />
-      </button>
-      <span class="menu-title">Menu</span>
-      <button
-        v-if="showDebugControls"
-        type="button"
-        class="menu-action menu-win"
-        @click="simulateWinFromMenu"
-      >
-        Simulate Win
-      </button>
-    </div>
-
-    <div class="menu-panel" :class="{ open: isMenuOpen }">
+    <div class="menu-panel open">
       <div class="menu-content">
-        <button type="button" class="menu-action" @click="newGameFromMenu">New Game</button>
-        <button type="button" class="menu-action" :disabled="!canUndo" @click="undoFromMenu">
+        <CorgiButton type="button" @click="newGameFromMenu">New Game</CorgiButton>
+        <CorgiButton type="button" :disabled="!canUndo" @click="undoFromMenu">
           Undo (Ctrl+Z)
-        </button>
+        </CorgiButton>
         <div class="menu-group" role="group" aria-label="Draw mode">
           <label class="menu-radio">
             <input
@@ -281,11 +260,20 @@ onUnmounted(() => {
           </label>
         </div>
         <span class="menu-spacer" aria-hidden="true"></span>
-        <button type="button" class="menu-action menu-main" @click="goToMainMenu">Main Menu</button>
+        <CorgiButton type="button" class="menu-main" @click="goToMainMenu">Main Menu</CorgiButton>
+
+        <CorgiButton
+          v-if="showDebugControls"
+          type="button"
+          class="menu-win"
+          @click="simulateWinFromMenu"
+        >
+          Simulate Win
+        </CorgiButton>
+        
         <p v-if="message" class="message">{{ message }}</p>
       </div>
     </div>
-    <div v-if="isMenuOpen" class="menu-backdrop" @click="closeMenu" aria-hidden="true"></div>
 
     <header class="top-row">
       <div class="pile" @click="drawCard">
@@ -525,27 +513,6 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   z-index: 5;
-}
-
-.menu-action {
-  background: var(--accent-gold);
-  border: none;
-  color: var(--accent-ink);
-  font-weight: 600;
-  padding: 10px 18px;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 6px 12px var(--shadow-soft);
-}
-
-.menu-action:hover {
-  background: var(--accent-gold-bright);
-}
-
-.menu-action:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  box-shadow: none;
 }
 
 .menu-group {

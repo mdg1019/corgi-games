@@ -139,6 +139,7 @@ const goToMainMenu = () => {
 
 .table {
   min-height: 100vh;
+  box-sizing: border-box;
   padding: 32px clamp(16px, 3vw, 48px) 40px;
   display: flex;
   flex-direction: column;
