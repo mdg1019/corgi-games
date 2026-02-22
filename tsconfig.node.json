@@ -1,7 +1,10 @@
 {
   "extends": "@tsconfig/node24/tsconfig.json",
   "include": [
+    "electron/**/*.ts",
+    "electron/**/*.cts",
     "vite.config.*",
+    "vite.main.config.*",
     "vitest.config.*",
     "cypress.config.*",
     "nightwatch.conf.*",
