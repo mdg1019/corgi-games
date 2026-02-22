@@ -10,18 +10,26 @@ const router = createRouter({
       path: '/',
       name: 'menu',
       component: MenuView,
+      meta: { title: 'Corgi Games' },
     },
     {
       path: '/cribbage',
       name: 'cribbage',
       component: CribbageView,
+      meta: { title: 'Corgi Games - Cribbage' },
     },
     {
       path: '/klondike',
       name: 'klondike',
       component: KlondikeView,
+      meta: { title: 'Corgi Games - Klondike' },
     },
   ],
+})
+
+router.afterEach((to) => {
+  const title = (to.meta?.title as string) || 'Corgi Games'
+  document.title = title
 })
 
 export default router
