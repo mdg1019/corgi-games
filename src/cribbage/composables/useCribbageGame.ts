@@ -370,7 +370,7 @@ export function useCribbageGame() {
     }
 
     if (lastPlayedBy.value) {
-      currentTurn.value = lastPlayedBy.value
+      currentTurn.value = lastPlayedBy.value === 'player' ? 'computer' : 'player'
     }
 
     if (currentTurn.value === 'computer') {

@@ -63,7 +63,7 @@ defineProps<{
 }
 
 .card.placeholder {
-  width: clamp(56px, 6vw, 90px);
+  width: clamp(62px, 6.6vw, 99px);
   aspect-ratio: 2.5 / 3.5;
   border-radius: 8px;
   box-shadow: 0 8px 18px var(--shadow-medium);
@@ -76,7 +76,7 @@ defineProps<{
 }
 
 .starter img {
-  width: clamp(56px, 6vw, 90px);
+  width: clamp(62px, 6.6vw, 99px);
   aspect-ratio: 2.5 / 3.5;
   border-radius: 8px;
   box-shadow: 0 8px 18px var(--shadow-medium);
@@ -84,7 +84,7 @@ defineProps<{
 }
 
 .crib img {
-  width: clamp(56px, 6vw, 90px);
+  width: clamp(62px, 6.6vw, 99px);
   aspect-ratio: 2.5 / 3.5;
   border-radius: 8px;
   box-shadow: 0 8px 18px var(--shadow-medium);

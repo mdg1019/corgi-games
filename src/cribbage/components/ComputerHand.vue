@@ -17,7 +17,9 @@ defineProps<{
   <div class="side">
     <p class="section-title">
       Computer
-      <span class="score-detail">Score {{ scores.computer }}</span>
+      <span class="score-detail" :class="{ leader: scores.computer > scores.player }">
+        Score {{ scores.computer }}
+      </span>
       <span class="score-detail">Pegging {{ peggingPoints.computer }}</span>
       <span class="score-detail">Hands {{ handPoints.computer }}</span>
     </p>
@@ -61,6 +63,11 @@ defineProps<{
   color: var(--text-cream);
 }
 
+.score-detail.leader {
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
 .hand {
   display: flex;
   flex-wrap: wrap;
@@ -75,7 +82,7 @@ defineProps<{
 }
 
 .card img {
-  width: clamp(56px, 6vw, 90px);
+  width: clamp(62px, 6.6vw, 99px);
   aspect-ratio: 2.5 / 3.5;
   border-radius: 8px;
   box-shadow: 0 8px 18px var(--shadow-medium);

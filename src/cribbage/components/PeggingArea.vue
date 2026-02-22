@@ -54,11 +54,12 @@ defineProps<{
 .peg-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
 }
 
 .count {
   font-weight: 600;
+  font-size: 0.75rem;
   margin: 0;
 }
 
@@ -77,7 +78,8 @@ defineProps<{
   font-size: 0.85rem;
   color: var(--text-cream);
   display: grid;
-  gap: 6px;
+  gap: 0px;
+  line-height: 1.05;
   overflow-y: auto;
   padding-right: 4px;
 }
