@@ -3,6 +3,7 @@ import path from 'node:path'
 export default {
   packagerConfig: {
     icon: path.resolve('assets/corgi'),
+    executableName: 'corgi-games',
   },
   makers: [
     {
