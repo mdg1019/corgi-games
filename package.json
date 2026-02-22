@@ -3,6 +3,7 @@
   "productName": "Corgi Games",
   "version": "0.1.0",
   "description": "Corgi Games: cribbage and solitaire in a cozy card lounge.",
+  "author": "Mark Goodwin",
   "private": true,
   "main": "dist/main/main.cjs",
   "type": "module",
