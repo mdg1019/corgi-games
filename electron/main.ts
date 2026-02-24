@@ -1,4 +1,4 @@
-import { app, BrowserWindow, Menu, nativeImage } from "electron"
+import { app, BrowserWindow, Menu, ipcMain, nativeImage } from "electron"
 import { spawn } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
@@ -54,7 +54,8 @@ function createWindow() {
   const win = new BrowserWindow({
     width: 1200,
     height: 1024,
-    // Runtime window icon (mostly Windows/Linux)
+    minWidth: 1200,
+    minHeight: 1024,
     icon: iconImage && !iconImage.isEmpty() ? iconImage : undefined,
 
     webPreferences: {
@@ -76,6 +77,9 @@ function createWindow() {
 
 if (!isSquirrelStartup) {
   app.whenReady().then(() => {
+    ipcMain.handle("app:quit", () => {
+      app.quit()
+    })
     Menu.setApplicationMenu(null)
     createWindow()
 

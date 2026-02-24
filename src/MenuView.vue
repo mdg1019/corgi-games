@@ -1,4 +1,17 @@
 <script setup lang="ts">
+declare global {
+  interface Window {
+    api?: {
+      quit: () => void
+    }
+  }
+}
+
+const handleQuit = () => {
+  if (window.api?.quit) {
+    void window.api.quit()
+  }
+}
 </script>
 
 <template>
@@ -10,6 +23,7 @@
       <div class="actions">
         <RouterLink class="action" to="/cribbage">Cribbage</RouterLink>
         <RouterLink class="action" to="/klondike">Klondike</RouterLink>
+        <button class="action" type="button" @click="handleQuit">Quit</button>
       </div>
     </section>
   </main>
