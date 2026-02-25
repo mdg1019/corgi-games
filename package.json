@@ -1,7 +1,7 @@
 {
   "name": "corgi-games",
   "productName": "Corgi Games",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Corgi Games: cribbage and solitaire in a cozy card lounge.",
   "author": "Mark Goodwin",
   "private": true,
