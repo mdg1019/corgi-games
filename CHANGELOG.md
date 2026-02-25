@@ -1,3 +1,5 @@
+### 0.1.2
+- Enabled anti-aliasing for smoother font look.
 ### 0.1.1
 - Added a "Quit" option to the main menu.
 - Set minimum width and height for the window.
