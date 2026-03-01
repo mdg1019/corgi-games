@@ -22,7 +22,7 @@
     "make": "npm run build && electron-forge make"
   },
   "dependencies": {
-    "vue": "^3.5.27",
+    "vue": "^3.5.29",
     "vue-router": "^4.6.0"
   },
   "devDependencies": {
